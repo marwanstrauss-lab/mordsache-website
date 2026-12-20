@@ -28,7 +28,7 @@
     const teil = worte.map((w) => `<span>${w}</span><span class="stern">✕</span>`).join("");
     el.innerHTML = teil.repeat(8);
   };
-  const neu = (typeof FOLGEN !== "undefined" && FOLGEN.find((f) => f.status === "online")) || {};
+  const neu = (typeof FOLGEN !== "undefined" && FOLGEN.filter((f) => f.status === "online").sort((x, y) => y.nr.localeCompare(x.nr))[0]) || {};
   fuell($("#lauf-a"), ["NEUE AKTE", `#${neu.nr || ""} ${(neu.titel || "").toUpperCase()}`, "JETZT HÖREN"]);
   fuell($("#lauf-b"), ["ECHTE FÄLLE", "DEUTSCHLAND · ÖSTERREICH · SCHWEIZ", "MORDSACHE."]);
 

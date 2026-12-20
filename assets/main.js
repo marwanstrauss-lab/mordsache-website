@@ -22,8 +22,14 @@
   const kopfCheck = () => kopf.classList.toggle("fest", scrollY > 40);
 
   /* ---------- Neueste Folge ---------- */
-  const online = FOLGEN.filter((f) => f.status === "online");
+  /* Neueste Folge = höchste Nummer mit Status "online" – wird überall automatisch genommen */
+  const online = FOLGEN.filter((f) => f.status === "online").sort((x, y) => y.nr.localeCompare(x.nr));
   const neu = online[0];
+  if (neu) {
+    const az = `Aktenzeichen MS-${neu.nr}`;
+    const tp = document.getElementById("tippen"); if (tp) tp.dataset.text = `${az} · Ermittlung läuft`;
+    const feld = document.querySelector(".intro-feld"); if (feld) feld.innerHTML = feld.innerHTML.replace(/Aktenzeichen MS-\d+/, az);
+  }
   const hoerKnoepfe = (f, klasse = "") => {
     const l = f.links || {};
     const teile = [];
@@ -52,25 +58,44 @@
   const sortiert = (naechste ? [naechste] : []).concat(absteigend.filter((f) => f.status === "online"));
   $("#raster").innerHTML = sortiert.map((f, i) => {
     if (f.status !== "online") {
-      return `<div class="fall zu zeig" style="transition-delay:${i * 0.08}s">
+      return `<div class="fall zu">
         <div class="bild"><div class="siegel">VERSIEGELT</div></div>
         <div class="text"><div class="mono">Folge #${esc(f.nr)}</div><h3>${esc(f.titel)}</h3><div class="teaser">Bald öffne ich diese Akte.</div></div></div>`;
     }
-    return `<button class="fall zeig" data-folge="${esc(f.nr)}" style="transition-delay:${i * 0.08}s">
+    return `<button class="fall" data-folge="${esc(f.nr)}">
       ${f === neu ? '<span class="band">NEU</span>' : ""}
       <div class="bild"><img src="${esc(f.bild)}" alt="Zeichnung zu Folge #${esc(f.nr)}: ${esc(f.titel)}" loading="lazy" width="720" height="900"></div>
       <div class="text"><div class="mono rot">Folge #${esc(f.nr)}</div><h3>${esc(f.titel)}</h3>
       <div class="teaser">${esc(f.teaser)}</div><span class="oeffnen">Akte öffnen <span>→</span></span></div></button>`;
   }).join("");
-  /* Karussell: Pfeile blättern um eine Kartenbreite */
+  /* 3D-KARUSSELL: mittlere Akte groß und gerade, Nachbarn links/rechts gedreht; Wischen bringt weitere Akten nach vorn */
   const ras = $("#raster");
-  const blaettern = (r) => { const k = ras.firstElementChild; ras.scrollBy({ left: r * (k ? k.offsetWidth + 16 : 300), behavior: ruhig ? "auto" : "smooth" }); };
+  const karten = () => [...ras.children];
+  const mitteVon = (k) => k.offsetLeft + k.offsetWidth / 2;
+  const aktiv = () => { const m = ras.scrollLeft + ras.clientWidth / 2; return karten().reduce((a, k) => Math.abs(mitteVon(k) - m) < Math.abs(mitteVon(a) - m) ? k : a); };
+  const zentriere = (k, sanft = true) => ras.scrollTo({ left: mitteVon(k) - ras.clientWidth / 2, behavior: sanft && !ruhig ? "smooth" : "auto" });
+  const drehe = () => {
+    const m = ras.scrollLeft + ras.clientWidth / 2, schritt = (ras.firstElementChild?.offsetWidth || 260) * 0.78;
+    karten().forEach((k) => {
+      const d = Math.max(-2.2, Math.min(2.2, (mitteVon(k) - m) / schritt)), a = Math.abs(d);
+      k.style.transform = `perspective(1100px) translateZ(${(-a * 110).toFixed(1)}px) rotateY(${(-Math.sign(d) * Math.min(a, 1) * 42).toFixed(1)}deg)`;
+      k.style.zIndex = String(10 - Math.round(a * 3));
+      k.style.filter = `brightness(${(1 - Math.min(a, 1.5) * 0.12).toFixed(3)})`;
+      k.classList.toggle("vorn", a < 0.5);
+    });
+  };
+  let kTick = 0;
+  ras.addEventListener("scroll", () => { if (!kTick) kTick = requestAnimationFrame(() => { kTick = 0; drehe(); pruefe(); }); }, { passive: true });
+  addEventListener("resize", () => { drehe(); pruefe(); });
+  /* Seitliche Akte antippen = nach vorn holen (erst die vordere öffnet die Akte) */
+  ras.addEventListener("click", (e) => { const k = e.target.closest("#raster>*"); if (k && !k.classList.contains("vorn")) { e.preventDefault(); e.stopPropagation(); zentriere(k); } }, true);
   const pz = $("#akten-zurueck"), pv = $("#akten-vor");
-  if (pz && pv) {
-    pz.addEventListener("click", () => blaettern(-1)); pv.addEventListener("click", () => blaettern(1));
-    const pruefe = () => { pz.disabled = ras.scrollLeft < 8; pv.disabled = ras.scrollLeft + ras.clientWidth > ras.scrollWidth - 8; };
-    ras.addEventListener("scroll", pruefe, { passive: true }); addEventListener("resize", pruefe); pruefe();
-  }
+  const blaettern = (r) => { const ks = karten(), i = ks.indexOf(aktiv()), z = ks[Math.max(0, Math.min(ks.length - 1, i + r))]; if (z) zentriere(z); };
+  const pruefe = () => { if (!pz) return; const ks = karten(), i = ks.indexOf(aktiv()); pz.disabled = i <= 0; pv.disabled = i >= ks.length - 1; };
+  if (pz && pv) { pz.addEventListener("click", () => blaettern(-1)); pv.addEventListener("click", () => blaettern(1)); }
+  /* Start: neueste Folge in der Mitte, versiegelte Akte links daneben */
+  const start = () => { const k = ras.querySelector('[data-folge]') || ras.firstElementChild; if (k) zentriere(k, false); drehe(); pruefe(); };
+  requestAnimationFrame(start); addEventListener("load", start);
 
   /* ---------- Detail-Dialog ---------- */
   const dlg = $("#detail");

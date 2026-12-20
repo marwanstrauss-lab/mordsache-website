@@ -151,16 +151,19 @@ footer .fuss-folgen a:hover{color:var(--rot);text-decoration:underline}
 /* Rechner: vier Akten in einer Reihe */
 @media (min-width:701px){#raster{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
 
-/* ÜBERGANG Schlagworte -> Akte: roter Faden (Enden laufen weich aus) zeichnet sich beim Scrollen, Beweismarker landet */
+/* ÜBERGANG Schlagworte -> Akte: kurzer roter Faden (weiche Enden), links und rechts entstehen Skizzen (Lupe, Handschellen) */
 .worte .buehne{overflow:visible}
-.uebergang{position:relative;height:36vh;min-height:250px;max-height:380px;margin:0 0 4vh;z-index:2;pointer-events:none}
-.uebergang svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.uebergang .faden-r{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--f,0))}
+.uebergang{position:relative;height:22vh;min-height:160px;max-height:240px;margin:0 0 2vh;z-index:2;pointer-events:none}
+.uebergang .faden-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.uebergang .faden-r{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--f,0))}
 .uebergang .faden-r.faser{stroke-width:1.1;transform:translate(.9px,.4px)}
-.uebergang .marker text{font:900 40px var(--display);fill:#F3EFE7;letter-spacing:-.02em}
-.uebergang .marker{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
-.uebergang.marker-da .marker{opacity:1;animation:markerfall .75s cubic-bezier(.3,1.45,.5,1)}
-@keyframes markerfall{0%{opacity:0;transform:translateY(-40px) rotate(-10deg) scale(.9)}60%{opacity:1}100%{transform:none}}
-.uebergang-text{position:absolute;left:50%;top:50%;transform:translate(calc(-100% - 34px),-50%);font-size:11px;color:var(--grau);white-space:nowrap;opacity:calc((var(--f,0) - .45)*4)}
-@media (max-width:700px){.uebergang{height:30vh;min-height:220px;margin:0 0 7vh}.uebergang-text{transform:translate(-50%,0);top:auto;bottom:-30px}}
-@media (prefers-reduced-motion:reduce){.uebergang{--f:1}.uebergang .marker{opacity:1}}
+.uebergang .skizze{position:absolute;top:50%;width:clamp(70px,9vw,120px);height:auto;fill:none;stroke:#0E0E10;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.55;overflow:visible}
+.uebergang .skizze .fein{stroke-width:1.2;opacity:.7}
+.uebergang .skizze *{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--s,0))}
+.uebergang .skizze.links{right:calc(50% + clamp(70px,10vw,170px));transform:translateY(-50%) rotate(-8deg)}
+.uebergang .skizze.rechts{left:calc(50% + clamp(70px,10vw,170px));transform:translateY(-40%) rotate(6deg)}
+@media (max-width:700px){.uebergang{height:20vh;min-height:150px;margin:0 0 5vh}.uebergang .skizze{width:68px}}
+@media (prefers-reduced-motion:reduce){.uebergang{--f:1;--s:1}}
+
+/* Knopf „Folg mir“: „nichts“ rot unterstrichen */
+.unterstrich{text-decoration:underline;text-decoration-color:var(--rot);text-decoration-thickness:2.5px;text-underline-offset:4px}

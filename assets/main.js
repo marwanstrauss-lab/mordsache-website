@@ -45,7 +45,9 @@
   }
 
   /* ---------- Raster ---------- */
-  const sortiert = [...FOLGEN.filter((f) => f.status === "online")].sort((a, b) => b.nr.localeCompare(a.nr)).concat(FOLGEN.filter((f) => f.status !== "online").sort((a, b) => a.nr.localeCompare(b.nr)));
+  /* Reihenfolge: oben links die nächste (versiegelte) Akte, dann die Folgen von neu nach alt, danach weitere versiegelte */
+  const geplant = FOLGEN.filter((f) => f.status !== "online").sort((a, b) => a.nr.localeCompare(b.nr));
+  const sortiert = geplant.slice(0, 1).concat(FOLGEN.filter((f) => f.status === "online").sort((a, b) => b.nr.localeCompare(a.nr)), geplant.slice(1));
   $("#raster").innerHTML = sortiert.map((f, i) => {
     if (f.status !== "online") {
       return `<div class="fall zu zeig" style="transition-delay:${i * 0.08}s">
@@ -163,7 +165,7 @@
     if (!ueb || ruhig) return;
     const r = ueb.getBoundingClientRect(), f = clamp((innerHeight * 0.92 - r.top) / (r.height + innerHeight * 0.3));
     ueb.style.setProperty("--f", f.toFixed(3));
-    if (f > 0.5) ueb.classList.add("marker-da");
+    ueb.style.setProperty("--s", clamp((f - 0.15) / 0.7).toFixed(3));
   };
   addEventListener("scroll", faden, { passive: true }); faden();
   let tick = false;

@@ -158,34 +158,36 @@
 
   <!-- ÜBERGANG: der rote Faden führt von den Schlagworten zur Akte -->
   <div class="uebergang" id="uebergang" aria-hidden="true">
-    <svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid meet">
+    <svg class="faden-svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet">
       <defs>
-        <linearGradient id="faden-verlauf" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="420">
-          <stop offset="0" stop-color="#E5322D" stop-opacity="0"/><stop offset=".22" stop-color="#E5322D"/>
-          <stop offset=".78" stop-color="#E5322D"/><stop offset="1" stop-color="#E5322D" stop-opacity="0"/>
+        <linearGradient id="faden-verlauf" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="240">
+          <stop offset="0" stop-color="#E5322D" stop-opacity="0"/><stop offset=".25" stop-color="#E5322D"/>
+          <stop offset=".75" stop-color="#E5322D"/><stop offset="1" stop-color="#E5322D" stop-opacity="0"/>
         </linearGradient>
-        <linearGradient id="faser-verlauf" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="420">
-          <stop offset="0" stop-color="#8f1612" stop-opacity="0"/><stop offset=".25" stop-color="#8f1612" stop-opacity=".55"/>
-          <stop offset=".75" stop-color="#8f1612" stop-opacity=".55"/><stop offset="1" stop-color="#8f1612" stop-opacity="0"/>
+        <linearGradient id="faser-verlauf" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="240">
+          <stop offset="0" stop-color="#8f1612" stop-opacity="0"/><stop offset=".3" stop-color="#8f1612" stop-opacity=".55"/>
+          <stop offset=".7" stop-color="#8f1612" stop-opacity=".55"/><stop offset="1" stop-color="#8f1612" stop-opacity="0"/>
         </linearGradient>
-        <filter id="faden-schatten" x="-20%" y="-5%" width="140%" height="110%"><feDropShadow dx="3" dy="5" stdDeviation="3" flood-color="#0E0E10" flood-opacity=".18"/></filter>
-        <filter id="marker-schatten" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#0E0E10" flood-opacity=".28"/></filter>
+        <filter id="faden-schatten" x="-20%" y="-5%" width="140%" height="110%"><feDropShadow dx="3" dy="4" stdDeviation="2.5" flood-color="#0E0E10" flood-opacity=".16"/></filter>
       </defs>
       <g filter="url(#faden-schatten)">
-        <path class="faden-r" pathLength="1" d="M200 0 C 150 80, 262 140, 214 210 S 160 340, 200 420" stroke="url(#faden-verlauf)"/>
-        <path class="faden-r faser" pathLength="1" d="M200 0 C 150 80, 262 140, 214 210 S 160 340, 200 420" stroke="url(#faser-verlauf)"/>
-      </g>
-      <g class="marker" filter="url(#marker-schatten)">
-        <g transform="translate(262 214) scale(1.3)">
-          <path d="M-34 40 L-19 -26 L-13 -30 L-26 40 Z" fill="#2a2a2e"/>
-          <path d="M-26 40 L-13 -30 H19 L32 40 Z" fill="#141416"/>
-          <path d="M-13 -30 H19 L20.5 -22 H-14.6 Z" fill="#E5322D"/>
-          <path d="M-24 37 L-12.2 -19 H18.4 L29.6 37 Z" fill="none" stroke="#ffffff1f" stroke-width="1"/>
-          <text x="3" y="26" text-anchor="middle">1</text>
-        </g>
+        <path class="faden-r" pathLength="1" d="M200 0 C 168 50, 238 86, 208 124 S 172 196, 200 240" stroke="url(#faden-verlauf)"/>
+        <path class="faden-r faser" pathLength="1" d="M200 0 C 168 50, 238 86, 208 124 S 172 196, 200 240" stroke="url(#faser-verlauf)"/>
       </g>
     </svg>
-    <div class="uebergang-text mono">Beweisstück 1 · die neueste Akte</div>
+    <!-- Skizzen: entstehen Strich für Strich mit dem Faden -->
+    <svg class="skizze links" viewBox="0 0 120 120">
+      <circle pathLength="1" cx="50" cy="48" r="30"/><circle pathLength="1" cx="50" cy="48" r="23" class="fein"/>
+      <path pathLength="1" d="M72 70 L104 102"/><path pathLength="1" d="M76 66 L108 98"/>
+      <path pathLength="1" d="M38 36 q8 -8 18 -4" class="fein"/>
+    </svg>
+    <svg class="skizze rechts" viewBox="0 0 150 110">
+      <circle pathLength="1" cx="30" cy="70" r="24"/><circle pathLength="1" cx="30" cy="70" r="16" class="fein"/>
+      <rect pathLength="1" x="40" y="38" width="16" height="12" rx="2"/>
+      <circle pathLength="1" cx="120" cy="70" r="24"/><circle pathLength="1" cx="120" cy="70" r="16" class="fein"/>
+      <rect pathLength="1" x="94" y="38" width="16" height="12" rx="2"/>
+      <ellipse pathLength="1" cx="64" cy="40" rx="7" ry="4"/><ellipse pathLength="1" cx="75" cy="38" rx="7" ry="4" transform="rotate(90 75 38)"/><ellipse pathLength="1" cx="86" cy="40" rx="7" ry="4"/>
+    </svg>
   </div>
 
   <!-- NEUESTE AKTE: öffnet sich beim Scrollen -->
@@ -241,7 +243,7 @@
     <div class="wrap">
       <div class="mono rot">Nächste Akte</div>
       <h2 id="naechste-text">Die nächste Akte<br>wird schon geöffnet.</h2>
-      <a class="knopf" id="naechste-knopf" href="#kanaele">Folg mir, dann verpasst du nichts</a>
+      <a class="knopf" id="naechste-knopf" href="#kanaele"><span>Folg mir, dann verpasst du <span class="unterstrich">nichts</span>!</span></a>
     </div>
   </section>
 

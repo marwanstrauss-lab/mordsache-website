@@ -218,3 +218,7 @@ section#akten{padding-top:72px;padding-bottom:64px}
 #raster .fall.archiv .bild{background:repeating-linear-gradient(135deg,#0E0E1008 0 10px,transparent 10px 20px),var(--c-parch);display:flex;align-items:center;justify-content:center}
 #raster .fall.archiv .siegel{font-family:var(--text);font-size:14px;color:var(--c-muted);border:0;transform:none}
 #raster .fall.archiv h3,#raster .fall.archiv .mono{color:var(--c-muted)}
+/* Schlagworte ploppen einzeln und langsamer (Maruan 20.12.) */
+.worte.los .wort{animation:none}
+.worte .wort.plop{animation:ploppen .95s cubic-bezier(.3,1.5,.5,1) forwards!important;animation-delay:0s!important}
+@media (prefers-reduced-motion:reduce){.worte .wort{opacity:1!important;transform:none!important;filter:none!important}}

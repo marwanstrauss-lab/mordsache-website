@@ -167,8 +167,19 @@
   const worte = $("#worte");
   const wio = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { worte.classList.add("los"); wio.disconnect(); }
-  }), { threshold: 0.45 });
+  }), { threshold: 0.2 });
   wio.observe(worte);
+  /* Jedes Wort ploppt erst, wenn es selbst gut im Bild ist (untere 42 % ausgenommen),
+     und mit mind. 0,5 s Abstand zum vorigen – so sieht man den Effekt auch beim schnellen Wischen */
+  let naechstesPlop = 0;
+  const pio = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    pio.unobserve(e.target);
+    const jetzt = performance.now(), wann = Math.max(jetzt, naechstesPlop);
+    naechstesPlop = wann + 500;
+    setTimeout(() => e.target.classList.add("plop"), wann - jetzt);
+  }), { rootMargin: "0px 0px -42% 0px", threshold: 1 });
+  worte.querySelectorAll(".wort").forEach((w) => pio.observe(w));
   const sektion = $("#neu"), akte = $("#akte"), info = $("#akte-info");
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const fort = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };

@@ -59,11 +59,14 @@
       <div class="text"><div class="mono rot">Folge #${esc(f.nr)}</div><h3>${esc(f.titel)}</h3>
       <div class="teaser">${esc(f.teaser)}</div><span class="oeffnen">Akte öffnen <span>→</span></span></div></button>`;
   }).join("");
-  /* Handy: höchstens 4 Akten (2 x 2), Rest per Knopf */
-  if (sortiert.length > 4) {
-    $("#raster").classList.add("gekuerzt");
-    $("#raster").insertAdjacentHTML("afterend", `<button class="knopf mehr-akten" id="mehr-akten" type="button">Alle ${sortiert.length} Akten zeigen</button>`);
-    $("#mehr-akten").addEventListener("click", () => { $("#raster").classList.remove("gekuerzt"); $("#mehr-akten").remove(); });
+  /* Karussell: Pfeile blättern um eine Kartenbreite */
+  const ras = $("#raster");
+  const blaettern = (r) => { const k = ras.firstElementChild; ras.scrollBy({ left: r * (k ? k.offsetWidth + 16 : 300), behavior: ruhig ? "auto" : "smooth" }); };
+  const pz = $("#akten-zurueck"), pv = $("#akten-vor");
+  if (pz && pv) {
+    pz.addEventListener("click", () => blaettern(-1)); pv.addEventListener("click", () => blaettern(1));
+    const pruefe = () => { pz.disabled = ras.scrollLeft < 8; pv.disabled = ras.scrollLeft + ras.clientWidth > ras.scrollWidth - 8; };
+    ras.addEventListener("scroll", pruefe, { passive: true }); addEventListener("resize", pruefe); pruefe();
   }
 
   /* ---------- Detail-Dialog ---------- */

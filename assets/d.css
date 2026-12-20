@@ -138,7 +138,7 @@ footer .fuss-folgen a:hover{color:var(--rot);text-decoration:underline}
   #raster .fall .teaser{display:none}
   #raster .fall .oeffnen{font-size:13px;margin-top:8px}
   #raster .fall.zu .siegel{font-size:12px}
-  #raster.gekuerzt>*:nth-child(n+5){display:none}
+  
   .mehr-akten{display:inline-flex;margin-top:18px}
 }
 
@@ -153,7 +153,7 @@ footer .fuss-folgen a:hover{color:var(--rot);text-decoration:underline}
 
 /* ÜBERGANG Schlagworte -> Akte: kurzer roter Faden (weiche Enden), links und rechts entstehen Skizzen (Lupe, Handschellen) */
 .worte .buehne{overflow:visible}
-.uebergang{position:relative;height:22vh;min-height:160px;max-height:240px;margin:0 0 2vh;z-index:2;pointer-events:none}
+.uebergang{position:relative;height:22vh;min-height:160px;max-height:240px;margin:0 0 -2vh;z-index:2;pointer-events:none}
 .uebergang .faden-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .uebergang .faden-r{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--f,0))}
 .uebergang .faden-r.faser{stroke-width:1.1;transform:translate(.9px,.4px)}
@@ -162,8 +162,25 @@ footer .fuss-folgen a:hover{color:var(--rot);text-decoration:underline}
 .uebergang .skizze *{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--s,0))}
 .uebergang .skizze.links{right:calc(50% + clamp(70px,10vw,170px));transform:translateY(-50%) rotate(-8deg)}
 .uebergang .skizze.rechts{left:calc(50% + clamp(70px,10vw,170px));transform:translateY(-40%) rotate(6deg)}
-@media (max-width:700px){.uebergang{height:20vh;min-height:150px;margin:0 0 5vh}.uebergang .skizze{width:68px}}
+@media (max-width:700px){.uebergang{height:20vh;min-height:150px;margin:0 0 -64px}.uebergang .skizze{width:68px}}
 @media (prefers-reduced-motion:reduce){.uebergang{--f:1;--s:1}}
 
 /* Knopf „Folg mir“: „nichts“ rot unterstrichen */
 .unterstrich{text-decoration:underline;text-decoration-color:var(--rot);text-decoration-thickness:2.5px;text-underline-offset:4px}
+
+/* KARUSSELL „Alle Akten“: waagerecht wischen, Karten rasten ein; neueste Nummer zuerst */
+#akten .karussell{position:relative;margin:0 calc(-1 * clamp(14px,4vw,40px))}
+#akten #raster{display:flex;grid-template-columns:none;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 clamp(14px,4vw,40px);
+  padding:6px clamp(14px,4vw,40px) 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#akten #raster::-webkit-scrollbar{display:none}
+#akten #raster>*{flex:0 0 clamp(230px,23vw,270px);scroll-snap-align:start}
+#akten #raster>*:nth-child(n){display:block}
+.akten-pfeile{display:flex;gap:10px;justify-content:center;margin-top:6px}
+.pfeil-knopf{width:44px;height:44px;border-radius:50%;border:0;background:#fff8;box-shadow:inset 0 0 0 1px #0000002a;font-size:18px;cursor:pointer;color:var(--schwarz);transition:opacity .2s,background .2s}
+.pfeil-knopf:hover:not(:disabled){background:#fff}
+.pfeil-knopf:disabled{opacity:.3;cursor:default}
+@media (max-width:700px){
+  #akten #raster{gap:12px}
+  #akten #raster>*{flex-basis:44vw}
+  .akten-pfeile{display:none}
+}

@@ -157,6 +157,15 @@
     akte.style.cssText += "--p:1;--auf:1;--raus:1;--stempel:1";
     info.style.opacity = 1; info.style.transform = "none"; info.style.position = "relative";
   }
+  /* Roter Faden zwischen Schlagworten und Akte */
+  const ueb = $("#uebergang");
+  const faden = () => {
+    if (!ueb || ruhig) return;
+    const r = ueb.getBoundingClientRect(), f = clamp((innerHeight * 0.92 - r.top) / (r.height + innerHeight * 0.3));
+    ueb.style.setProperty("--f", f.toFixed(3));
+    if (f > 0.5) ueb.classList.add("marker-da");
+  };
+  addEventListener("scroll", faden, { passive: true }); faden();
   let tick = false;
   addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { szene(); tick = false; }); } }, { passive: true });
   addEventListener("resize", szene);

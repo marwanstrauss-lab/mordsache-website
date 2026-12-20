@@ -19,6 +19,9 @@ const KANAELE = [
 /* Neueste Folge zuerst. Status "geplant" zeigt eine versiegelte Akte. */
 const FOLGEN = [
   {
+    nr: "004", status: "geplant", titel: "Akte in Vorbereitung",
+  },
+  {
     nr: "003", status: "geplant", titel: "Akte in Vorbereitung",
   },
   {

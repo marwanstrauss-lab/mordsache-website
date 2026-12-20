@@ -141,3 +141,12 @@ footer .fuss-folgen a:hover{color:var(--rot);text-decoration:underline}
   #raster.gekuerzt>*:nth-child(n+5){display:none}
   .mehr-akten{display:inline-flex;margin-top:18px}
 }
+
+/* Hero ohne angepinntes Foto: Text allein, Absperrbänder direkt unter den Knöpfen */
+.hb-portrait{display:none!important}
+.hero.hb{min-height:0;padding-top:clamp(110px,16vh,170px);padding-bottom:170px}
+.hero.hb .wrap{grid-template-columns:1fr}
+@media (max-width:700px){.hero.hb{padding-bottom:150px}}
+
+/* Rechner: vier Akten in einer Reihe */
+@media (min-width:701px){#raster{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}

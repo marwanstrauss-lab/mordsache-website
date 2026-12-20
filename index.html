@@ -158,11 +158,32 @@
 
   <!-- ÜBERGANG: der rote Faden führt von den Schlagworten zur Akte -->
   <div class="uebergang" id="uebergang" aria-hidden="true">
-    <svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid meet">
-      <circle class="nadel" cx="200" cy="14" r="9"/>
-      <path class="faden-r" pathLength="1" d="M200 14 C 120 120, 300 190, 210 300 S 120 470, 200 586"/>
-      <g class="marker" transform="translate(255 300)"><path d="M-30 34 L-16 -22 H16 L30 34 Z"/><text x="0" y="20" text-anchor="middle">1</text></g>
-      <circle class="nadel ende" cx="200" cy="586" r="9"/>
+    <svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <linearGradient id="faden-verlauf" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="420">
+          <stop offset="0" stop-color="#E5322D" stop-opacity="0"/><stop offset=".22" stop-color="#E5322D"/>
+          <stop offset=".78" stop-color="#E5322D"/><stop offset="1" stop-color="#E5322D" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="faser-verlauf" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="420">
+          <stop offset="0" stop-color="#8f1612" stop-opacity="0"/><stop offset=".25" stop-color="#8f1612" stop-opacity=".55"/>
+          <stop offset=".75" stop-color="#8f1612" stop-opacity=".55"/><stop offset="1" stop-color="#8f1612" stop-opacity="0"/>
+        </linearGradient>
+        <filter id="faden-schatten" x="-20%" y="-5%" width="140%" height="110%"><feDropShadow dx="3" dy="5" stdDeviation="3" flood-color="#0E0E10" flood-opacity=".18"/></filter>
+        <filter id="marker-schatten" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#0E0E10" flood-opacity=".28"/></filter>
+      </defs>
+      <g filter="url(#faden-schatten)">
+        <path class="faden-r" pathLength="1" d="M200 0 C 150 80, 262 140, 214 210 S 160 340, 200 420" stroke="url(#faden-verlauf)"/>
+        <path class="faden-r faser" pathLength="1" d="M200 0 C 150 80, 262 140, 214 210 S 160 340, 200 420" stroke="url(#faser-verlauf)"/>
+      </g>
+      <g class="marker" filter="url(#marker-schatten)">
+        <g transform="translate(262 214) scale(1.3)">
+          <path d="M-34 40 L-19 -26 L-13 -30 L-26 40 Z" fill="#2a2a2e"/>
+          <path d="M-26 40 L-13 -30 H19 L32 40 Z" fill="#141416"/>
+          <path d="M-13 -30 H19 L20.5 -22 H-14.6 Z" fill="#E5322D"/>
+          <path d="M-24 37 L-12.2 -19 H18.4 L29.6 37 Z" fill="none" stroke="#ffffff1f" stroke-width="1"/>
+          <text x="3" y="26" text-anchor="middle">1</text>
+        </g>
+      </g>
     </svg>
     <div class="uebergang-text mono">Beweisstück 1 · die neueste Akte</div>
   </div>

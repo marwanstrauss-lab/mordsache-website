@@ -1,0 +1,32 @@
+/* Mordsache – eigene Seite pro Folge (ruhig, gut lesbar) */
+.folge{padding:110px 0 70px}
+.folge .wrap{max-width:980px}
+.folge .pfad{font-size:11px;color:var(--grau);margin-bottom:28px}
+.folge .pfad a{text-decoration:none}
+.folge .pfad a:hover{color:var(--rot)}
+.folge-kopf{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,5vw,56px);align-items:start;margin-bottom:34px}
+.folge h1{font-family:var(--display);font-weight:900;font-size:clamp(38px,6.4vw,72px);line-height:.95;letter-spacing:-.035em;margin:14px 0 12px;text-wrap:balance}
+.folge .unter{font-weight:600;font-size:clamp(18px,2.2vw,22px);margin-bottom:18px}
+.folge .lead{font-size:18px;margin-bottom:24px;max-width:56ch}
+.folge .knoepfe{display:flex;gap:10px;flex-wrap:wrap}
+.folge-bild img{width:100%;height:auto;border-radius:6px;box-shadow:0 18px 40px #0E0E1030,0 2px 6px #0E0E1020;transform:rotate(1.2deg)}
+.folge .warnung{border-left:3px solid var(--rot);background:var(--papier-3);padding:14px 18px;border-radius:0 6px 6px 0;font-size:15px;margin:10px 0 40px;max-width:72ch}
+.folge section{margin-bottom:44px;max-width:72ch}
+.folge h2{font-family:var(--display);font-weight:900;font-size:clamp(24px,3.2vw,32px);letter-spacing:-.02em;margin-bottom:14px}
+.folge h3{font-size:15px;font-weight:600;margin:22px 0 8px}
+.folge p{margin-bottom:14px}
+.folge .klein{font-size:14px;color:var(--grau)}
+.folge .kapitel{margin-left:22px}
+.folge .kapitel li{padding:4px 0}
+.folge .kapitel li::marker{color:var(--rot);font-family:var(--mono);font-size:13px}
+.folge .quellen ul{margin-left:20px;font-size:14.5px;line-height:1.5}
+.folge .quellen li{margin-bottom:6px;overflow-wrap:anywhere}
+.folge .quellen a{text-decoration-color:#E5322D66;text-underline-offset:3px}
+.folge .quellen a:hover{color:var(--rot)}
+.hilfe-kasten{background:var(--schwarz);color:#eee;padding:22px 24px;border-radius:10px}
+.hilfe-kasten .mono{color:#ff6b66;margin-bottom:8px}
+.hilfe-kasten a{color:#fff;font-weight:600}
+@media(max-width:760px){
+  .folge-kopf{grid-template-columns:1fr}
+  .folge-bild{order:-1;max-width:220px}
+}

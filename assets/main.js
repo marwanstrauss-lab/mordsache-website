@@ -58,6 +58,12 @@
       <div class="text"><div class="mono rot">Folge #${esc(f.nr)}</div><h3>${esc(f.titel)}</h3>
       <div class="teaser">${esc(f.teaser)}</div><span class="oeffnen">Akte öffnen <span>→</span></span></div></button>`;
   }).join("");
+  /* Handy: höchstens 4 Akten (2 x 2), Rest per Knopf */
+  if (sortiert.length > 4) {
+    $("#raster").classList.add("gekuerzt");
+    $("#raster").insertAdjacentHTML("afterend", `<button class="knopf mehr-akten" id="mehr-akten" type="button">Alle ${sortiert.length} Akten zeigen</button>`);
+    $("#mehr-akten").addEventListener("click", () => { $("#raster").classList.remove("gekuerzt"); $("#mehr-akten").remove(); });
+  }
 
   /* ---------- Detail-Dialog ---------- */
   const dlg = $("#detail");

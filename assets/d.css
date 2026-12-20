@@ -124,3 +124,20 @@ footer .fuss-akten .mono{font-size:10px;color:#777;margin-bottom:6px}
 footer .fuss-folgen{list-style:none;font-size:12.5px;line-height:1.6}
 footer .fuss-folgen a{text-decoration:none;color:#333}
 footer .fuss-folgen a:hover{color:var(--rot);text-decoration:underline}
+
+/* Handy: „Alle Akten“ zwei nebeneinander, höchstens zwei Reihen, kompakte Karten */
+.mehr-akten{display:none}
+@media (max-width:700px){
+  section#akten{padding-left:14px;padding-right:14px}
+  #raster{grid-template-columns:1fr 1fr;gap:12px}
+  #raster .fall{padding:10px;border-radius:14px}
+  #raster .fall .bild{border-radius:8px}
+  #raster .fall .text{padding:10px 2px 4px}
+  #raster .fall .mono{font-size:12px}
+  #raster .fall h3{font-size:15px;line-height:1.2;hyphens:auto;-webkit-hyphens:auto}
+  #raster .fall .teaser{display:none}
+  #raster .fall .oeffnen{font-size:13px;margin-top:8px}
+  #raster .fall.zu .siegel{font-size:12px}
+  #raster.gekuerzt>*:nth-child(n+5){display:none}
+  .mehr-akten{display:inline-flex;margin-top:18px}
+}

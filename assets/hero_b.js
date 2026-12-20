@@ -60,6 +60,55 @@
     hero.style.cursor = "none";
   }
 
+
+  /* ---------- SPLITTER: jeder Buchstabe wird in Scherben zerlegt ---------- */
+  const zufall = (s) => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  let scherben = [], gebaut = false;
+  const baueScherben = () => {
+    const hr = h1.getBoundingClientRect(), hmx = hr.left + hr.width / 2;
+    zs.forEach((z, zi) => {
+      z.classList.add("splitterbar");
+      const zr = z.getBoundingClientRect(), seite = (zr.left + zr.width / 2 - hmx) / (hr.width / 2 || 1);
+      const cx = 30 + zufall(zi + 1) * 40, cy = 30 + zufall(zi + 7) * 40;
+      const rand = [];
+      const n = 11;
+      for (let k = 0; k < n; k++) {               // Punkte rundum am Rand, leicht zufällig
+        const u = (k + zufall(zi * 31 + k) * 0.7) / n * 4;
+        const s = Math.floor(u), f = (u - s) * 100;
+        rand.push(s === 0 ? [f, -2] : s === 1 ? [102, f] : s === 2 ? [100 - f, 102] : [-2, 100 - f]);
+      }
+      for (let k = 0; k < n; k++) {
+        const a = rand[k], b = rand[(k + 1) % n];
+        const sp = document.createElement("span");
+        sp.className = "scherbe"; sp.setAttribute("aria-hidden", "true"); sp.textContent = z.textContent;
+        sp.style.clipPath = `polygon(${cx}% ${cy}%, ${a[0]}% ${a[1]}%, ${b[0]}% ${b[1]}%)`;
+        const mx = (cx + a[0] + b[0]) / 3 - 50, my = (cy + a[1] + b[1]) / 3 - 50, l = Math.hypot(mx, my) || 1;
+        const sd = zi * 97 + k;
+        const weit = 260 + zufall(sd) * 620;
+        z.appendChild(sp);
+        scherben.push({ el: sp,
+          dx: (mx / l * 0.55 + seite * 0.9 + (zufall(sd + 3) - 0.5) * 0.5) * weit,
+          dy: (my / l * 0.8 + (zufall(sd + 5) - 0.6)) * weit * 0.75,
+          rz: (zufall(sd + 9) - 0.5) * 540, rx: (zufall(sd + 11) - 0.5) * 220, ry: (zufall(sd + 13) - 0.5) * 220,
+          tz: (zufall(sd + 15) - 0.3) * 500, v: 0.75 + zufall(sd + 17) * 0.5 });
+      }
+    });
+    gebaut = true;
+  };
+  setTimeout(baueScherben, (1.1 + zs.length * 0.08 + 0.6) * 1000);
+  const splitter = (sy) => {
+    if (!gebaut) return;
+    const p = Math.max(0, Math.min(1, sy / (innerHeight * 0.42)));   // schon nach wenigen Zentimetern Scrollen voll zersplittert
+    const an = p > 0.004;
+    if (!an) { if (h1.classList.contains("zersplittert")) { h1.classList.remove("zersplittert"); scherben.forEach((s) => { s.el.style.transform = ""; s.el.style.opacity = ""; }); } return; }
+    h1.classList.add("zersplittert");
+    const e = 1 - Math.pow(1 - p, 2.2);
+    scherben.forEach((s) => {
+      const q = Math.min(1, e * s.v);
+      s.el.style.transform = `translate3d(${(s.dx * q).toFixed(1)}px, ${(s.dy * q).toFixed(1)}px, ${(s.tz * q).toFixed(1)}px) rotateX(${(s.rx * q).toFixed(1)}deg) rotateY(${(s.ry * q).toFixed(1)}deg) rotate(${(s.rz * q).toFixed(1)}deg)`;
+      s.el.style.opacity = (1 - Math.max(0, (p - 0.55) / 0.45)).toFixed(3);
+    });
+  };
   let pfadLaenge = 0, fadenStart = null;
   const schleife = (t) => {
     const sec = (t - t0) / 1000;
@@ -72,13 +121,8 @@
       const fx = Math.sin(sec * 0.6 + i) * 6, fy = Math.cos(sec * 0.5 + i * 1.7) * 8;
       s.style.transform = `translate(${zx * tiefe * 3 + fx}px, ${zy * tiefe * 3 + fy - sy * tiefe * 0.02}px) rotate(${Math.sin(sec * 0.4 + i) * 4 + tiefe * raus}deg)`;
     });
-    // Buchstaben fliegen beim Rausscrollen auseinander
-    zs.forEach((z, i) => {
-      if (raus <= 0.001) { z.style.translate = ""; z.style.rotate = ""; return; }
-      const r = Math.sin(i * 12.9898) * 1;
-      z.style.translate = `${r * raus * 120}px ${-raus * (60 + Math.abs(r) * 200)}px`;
-      z.style.rotate = `${r * raus * 40}deg`;
-    });
+    // Schriftzug zersplittert schon beim leichten Scrollen in viele Scherben
+    splitter(sy);
     $("#portrait-wrap").style.translate = `0 ${raus * -80}px`;
     $("#portrait-wrap").style.rotate = `${raus * 8}deg`;
     // Bänder laufen, beim Scrollen schneller

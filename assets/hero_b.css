@@ -108,3 +108,10 @@
   .intro{display:none}
   .hb-portrait,.hb h1 .z,.band-a,.band-b{opacity:1!important;transform:none!important}
 }
+/* SPLITTER (Variante K): Scherben liegen deckungsgleich über dem Buchstaben */
+.hb h1{perspective:900px}
+.hb h1 .z.splitterbar{position:relative}
+.hb h1 .z .scherbe{position:absolute;inset:0;color:inherit;pointer-events:none;opacity:0;will-change:transform;transform-style:preserve-3d;backface-visibility:visible}
+.hb h1.zersplittert .z.splitterbar{color:transparent!important;-webkit-text-fill-color:transparent}
+.hb h1.zersplittert .z .scherbe{opacity:1;color:var(--rot);-webkit-text-fill-color:var(--rot)}
+.hb h1.zersplittert .kringel{opacity:0;transition:opacity .3s}

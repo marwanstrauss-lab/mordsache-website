@@ -45,9 +45,8 @@
   }
 
   /* ---------- Raster ---------- */
-  /* Reihenfolge: oben links die nächste (versiegelte) Akte, dann die Folgen von neu nach alt, danach weitere versiegelte */
-  const geplant = FOLGEN.filter((f) => f.status !== "online").sort((a, b) => a.nr.localeCompare(b.nr));
-  const sortiert = geplant.slice(0, 1).concat(FOLGEN.filter((f) => f.status === "online").sort((a, b) => b.nr.localeCompare(a.nr)), geplant.slice(1));
+  /* Reihenfolge: nach Nummer absteigend – oben links die nächste (versiegelte) Akte, dann von neu nach alt */
+  const sortiert = [...FOLGEN].sort((a, b) => b.nr.localeCompare(a.nr));   // höchste Nummer oben links, #001 rutscht nach hinten
   $("#raster").innerHTML = sortiert.map((f, i) => {
     if (f.status !== "online") {
       return `<div class="fall zu zeig" style="transition-delay:${i * 0.08}s">

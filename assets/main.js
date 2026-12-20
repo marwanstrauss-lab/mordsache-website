@@ -54,8 +54,10 @@
   /* Reihenfolge: nach Nummer absteigend – oben links die nächste (versiegelte) Akte, dann von neu nach alt */
   /* Ganz vorne genau EINE versiegelte Akte (die nächste Folge), dann die neueste, ältere rutschen nach hinten */
   const absteigend = [...FOLGEN].sort((a, b) => b.nr.localeCompare(a.nr));
-  const naechste = absteigend.filter((f) => f.status !== "online").pop();
-  const sortiert = (naechste ? [naechste] : []).concat(absteigend.filter((f) => f.status === "online"));
+  const geplant = absteigend.filter((f) => f.status !== "online"), erschienen = absteigend.filter((f) => f.status === "online");
+  /* immer mind. 3 Akten im Karussell: fehlen erschienene, rücken weitere versiegelte nach */
+  const anzVersiegelt = Math.min(geplant.length, Math.max(1, 3 - erschienen.length));
+  const sortiert = geplant.slice(-anzVersiegelt).concat(erschienen);
   $("#raster").innerHTML = sortiert.map((f, i) => {
     if (f.status !== "online") {
       return `<div class="fall zu">
@@ -94,7 +96,7 @@
   const pruefe = () => { if (!pz) return; const ks = karten(), i = ks.indexOf(aktiv()); pz.disabled = i <= 0; pv.disabled = i >= ks.length - 1; };
   if (pz && pv) { pz.addEventListener("click", () => blaettern(-1)); pv.addEventListener("click", () => blaettern(1)); }
   /* Start: neueste Folge in der Mitte, versiegelte Akte links daneben */
-  const start = () => { const k = ras.querySelector('[data-folge]') || ras.firstElementChild; if (k) zentriere(k, false); drehe(); pruefe(); };
+  const start = () => { const k = ras.children[1] || ras.firstElementChild;   /* zweite Akte mittig -> drei Akten sichtbar */ if (k) zentriere(k, false); drehe(); pruefe(); };
   requestAnimationFrame(start); addEventListener("load", start);
 
   /* ---------- Detail-Dialog ---------- */

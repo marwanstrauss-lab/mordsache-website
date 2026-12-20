@@ -214,3 +214,7 @@ section#akten{padding-top:72px;padding-bottom:64px}
   #akten #raster>*:last-child{margin-right:26vw}
 }
 #akten #raster .fall{background:#F4F1EA}
+/* Platzhalter rechts, solange es keine älteren Folgen gibt */
+#raster .fall.archiv .bild{background:repeating-linear-gradient(135deg,#0E0E1008 0 10px,transparent 10px 20px),var(--c-parch);display:flex;align-items:center;justify-content:center}
+#raster .fall.archiv .siegel{font-family:var(--text);font-size:14px;color:var(--c-muted);border:0;transform:none}
+#raster .fall.archiv h3,#raster .fall.archiv .mono{color:var(--c-muted)}

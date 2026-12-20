@@ -69,7 +69,9 @@
       <div class="bild"><img src="${esc(f.bild)}" alt="Zeichnung zu Folge #${esc(f.nr)}: ${esc(f.titel)}" loading="lazy" width="720" height="900"></div>
       <div class="text"><div class="mono rot">Folge #${esc(f.nr)}</div><h3>${esc(f.titel)}</h3>
       <div class="teaser">${esc(f.teaser)}</div><span class="oeffnen">Akte öffnen <span>→</span></span></div></button>`;
-  }).join("");
+  }).join("") + (erschienen.length < 2 ? `<div class="fall archiv" aria-hidden="true">
+        <div class="bild"><div class="siegel">ARCHIV</div></div>
+        <div class="text"><div class="mono">Ältere Akten</div><h3>Hier landen die Vorgänger</h3></div></div>` : "");
   /* 3D-KARUSSELL: mittlere Akte groß und gerade, Nachbarn links/rechts gedreht; Wischen bringt weitere Akten nach vorn */
   const ras = $("#raster");
   const karten = () => [...ras.children];

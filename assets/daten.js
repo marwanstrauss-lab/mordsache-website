@@ -36,8 +36,8 @@ const FOLGEN = [
     untertitel: "Ein Kriminalfall aus Neuburg an der Donau",
     ort: "Neuburg a. d. Donau",
     bild: "assets/img/folge_001.jpg",
-    teaser: "Ein Bauer verschwindet nach einem Abend im Wirtshaus. Seine Familie gesteht einen Mord und wird verurteilt. Dann taucht sein Auto in der Donau auf.",
-    text: "Oktober 2001: Ein Landwirt aus Neuburg an der Donau fährt aus dem Wirtshaus los und verschwindet. Gut zwei Jahre später gestehen seine Frau, seine Töchter und der Freund einer Tochter, ihn getötet zu haben. Ohne Leiche werden sie verurteilt. Doch 2009 gibt die Donau etwas frei, das nicht zu ihren Geständnissen passt. Einer der bekanntesten Justizirrtümer Deutschlands – und die Frage: Wie entstehen falsche Geständnisse?",
+    teaser: "Ein Bauer fährt nach einem Abend im Wirtshaus los, danach verliert sich seine Spur. Im Dorf beginnt das Gerede.",
+    text: "Oktober 2001: Ein Landwirt aus Neuburg an der Donau fährt nach einem Abend im Wirtshaus los. Danach verliert sich seine Spur. Im Dorf wird geredet, über ihn und über seine Familie auf dem Hof. Und dieses Gerede bleibt nicht folgenlos. Eine Geschichte darüber, wie aus Gerüchten Gewissheiten werden können.",
     warnung: "Inhaltswarnung: ungeklärter Todesfall, ausführlich geschilderte (falsche) Tatgeständnisse mit Gewalt, Vorwürfe sexualisierter Gewalt in der Familie, Umgang der Justiz mit Menschen mit geistiger Beeinträchtigung.",
     links: { spotify: "", apple: "", instagram: "https://www.instagram.com/mordsache/" },
     quellen: [

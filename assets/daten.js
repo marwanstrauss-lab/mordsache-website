@@ -30,10 +30,10 @@ const FOLGEN = [
   {
     nr: "001",
     status: "online",
-    seite: "folgen/001-der-verschwundene-bauer-von-neuburg/",   // eigene Folgenseite (für Google)
+    seite: "folgen/001-was-das-dorf-erzaehlt/",   // eigene Folgenseite (für Google)
     datum: "",               // Erscheinungsdatum JJJJ-MM-TT, sobald online
-    titel: "Der verschwundene Bauer von Neuburg",
-    untertitel: "Ein Justizirrtum an der Donau",
+    titel: "Was das Dorf erzählt",
+    untertitel: "Ein Kriminalfall aus Neuburg an der Donau",
     ort: "Neuburg a. d. Donau",
     bild: "assets/img/folge_001.jpg",
     teaser: "Ein Bauer verschwindet nach einem Abend im Wirtshaus. Seine Familie gesteht einen Mord und wird verurteilt. Dann taucht sein Auto in der Donau auf.",

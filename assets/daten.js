@@ -22,7 +22,26 @@ const FOLGEN = [
     nr: "004", status: "geplant", titel: "Akte in Vorbereitung",
   },
   {
-    nr: "003", status: "geplant", titel: "Akte in Vorbereitung",
+    nr: "003",
+    status: "online",
+    seite: "folgen/003-fuenfzig-meter/",
+    datum: "",               // Erscheinungsdatum JJJJ-MM-TT, sobald online
+    titel: "Fünfzig Meter",
+    untertitel: "Ein Kriminalfall aus Rickenbach im Hotzenwald",
+    ort: "Rickenbach (Hotzenwald)",
+    bild: "assets/img/folge_003.jpg",
+    teaser: "Kurz vor Heiligabend 2023 haben im Schwarzwald zwei Häuser Licht, fünfzig Meter auseinander. Ein paar Tage später fehlt ein Mann.",
+    text: "Ein Samstagabend im Dezember 2023, oben im Hotzenwald. In der Hütte feiert eine große Familie. Im Haus nebenan wohnt Samir, allein. Ein paar Tage später ist er verschwunden, und es dauert, bis es jemand merkt. Der Fall wird gerade neu verhandelt, deshalb endet diese Folge offen.",
+    warnung: "Inhaltswarnung: tödliche Gewalt, Umgang mit einem Leichnam, Rassismus. Empfohlen ab 16 Jahren.",
+    links: { spotify: "", apple: "", instagram: "https://www.instagram.com/mordsache/" },
+    quellen: [
+      "Bundesgerichtshof, Urteil vom 13.01.2026, Az. 1 StR 216/25 | https://ra.de/bgh/1-str-216-25-2026-01-13",
+      "Bundesgerichtshof, Pressemitteilung 7/2026 | https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2026/2026007.html",
+      "Legal Tribune Online: Bericht zur Entscheidung (Januar 2026) | https://www.lto.de/recht/nachrichten/n/1str21625-bgh-erfolgreiche-revision-zerstueckelte-leiche-rhein-rassismus-lg-waldshut-tiengen",
+      "Stuttgarter Zeitung: Gespräch mit der Schwester (18.12.2026)",
+      "taz, Heike Kleffner: Bericht zum neuen Prozess (20.12.2026)",
+    ],
+    hinweis: "Einige Namen in dieser Akte habe ich geändert. Das Verfahren läuft noch, für den Angeklagten gilt die Unschuldsvermutung. Die vollständige Quellenliste steht auf der Seite zur Folge.",
   },
   {
     nr: "002",

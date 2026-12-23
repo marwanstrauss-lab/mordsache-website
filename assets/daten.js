@@ -25,7 +25,26 @@ const FOLGEN = [
     nr: "003", status: "geplant", titel: "Akte in Vorbereitung",
   },
   {
-    nr: "002", status: "geplant", titel: "Akte in Vorbereitung",
+    nr: "002",
+    status: "online",
+    seite: "folgen/002-such-nicht-nach-mir/",
+    datum: "",               // Erscheinungsdatum JJJJ-MM-TT, sobald online
+    titel: "Such nicht nach mir",
+    untertitel: "Ein Kriminalfall aus Mainz und Wiesbaden",
+    ort: "Mainz und Wiesbaden",
+    bild: "assets/img/folge_002.jpg",
+    teaser: "Im Mai 2018 kommt eine 14-Jährige nicht nach Hause. Dann bekommt ihre Mutter eine Nachricht, die sie stutzig macht.",
+    text: "Lea ist vierzehn und hat in Wiesbaden endlich Freunde gefunden. An einem Dienstagabend im Mai 2018 ruft sie noch zweimal zu Hause an. Am nächsten Tag steht auf dem Handy ihrer Mutter: Mama, such nicht nach mir. Aber Irina weiß, wie ihre Tochter schreibt. Und so schreibt sie nicht.",
+    warnung: "Inhaltswarnung: sexualisierte Gewalt und Tötung einer Jugendlichen, Gewalt und Kontrolle in einer Beziehung, sexualisierte Gewalt gegen ein Kind (nur erwähnt), Trauer einer Mutter. Empfohlen ab 18 Jahren.",
+    links: { spotify: "", apple: "", instagram: "https://www.instagram.com/mordsache/" },
+    quellen: [
+      "SPIEGEL, Julia Jüttner: „Es waren ihre ersten richtigen Freunde“ (30.04.2019) | https://www.spiegel.de/panorama/justiz/a-1265200.html",
+      "SPIEGEL, Arno Frank: „Noch lange gefährlich“ (Urteilsbegründung, 10.07.2019) | https://www.spiegel.de/panorama/justiz/ali-b-in-wiesbaden-wie-der-richter-das-urteil-im-mordfall-susanna-begruendet-a-1276720.html",
+      "taz: Bericht zum Urteil (10.07.2019) | https://taz.de/!5611424/",
+      "Bundesgerichtshof, Beschluss vom 28.04.2020, Az. 2 StR 25/20 (nach beck-aktuell, 12.05.2020)",
+      "Rebecca Gulowski: Peer Disclosure nach sexualisierter Peer-Gewalt, FORUM Sexualaufklärung 1/2025, S. 69–74 | https://www.sexualaufklaerung.de/fileadmin/user_upload/02_FORUM/FORUM_deutsch/2025/Ausgabe_1/Forum_2025-1_Beitrag_10_peer-disclosure.pdf",
+    ],
+    hinweis: "Einige Namen in dieser Akte habe ich geändert. Die vollständige Quellenliste steht auf der Seite zur Folge.",
   },
   {
     nr: "001",

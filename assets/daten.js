@@ -31,7 +31,7 @@ const FOLGEN = [
     untertitel: "Ein Kriminalfall aus Warendorf im Münsterland",
     ort: "Warendorf",
     bild: "assets/img/folge_004.jpg",
-    teaser: "Im November 2022 kommt eine junge Krankenpflegerin nicht zur Frühschicht. Zwei Monate vorher hat sie geschrieben, dass sie Angst hat.",
+    teaser: "An einem Mittwochmorgen im November 2022 fehlt eine junge Krankenpflegerin bei der Frühschicht. Ihre Mutter wartet auf eine Nachricht.",
     text: "Ein Mittwochmorgen im November 2022, kurz nach sechs. In einem Krankenhaus im Münsterland beginnt die Frühschicht, und eine fehlt. Nele ist zuverlässig, sie kommt nie zu spät, ohne sich zu melden. Die Geschichte dahinter beginnt gut drei Jahre früher, in der Ausbildung, mit einer Mitfahrgelegenheit und einer engen Freundschaft.",
     warnung: "Inhaltswarnung: Mord, schwere sexuelle Gewalt, Stalking, psychischer Druck. Suizid wird kurz erwähnt.",
     links: { spotify: "", apple: "", instagram: "https://www.instagram.com/mordsache/" },

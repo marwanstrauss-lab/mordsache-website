@@ -222,3 +222,5 @@ section#akten{padding-top:72px;padding-bottom:64px}
 .worte.los .wort{animation:none}
 .worte .wort.plop{animation:ploppen .95s cubic-bezier(.3,1.5,.5,1) forwards!important;animation-delay:0s!important}
 @media (prefers-reduced-motion:reduce){.worte .wort{opacity:1!important;transform:none!important;filter:none!important}}
+
+#ueber .einsicht-liste{max-width:980px;margin:26px auto 0}

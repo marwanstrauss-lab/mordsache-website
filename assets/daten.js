@@ -20,7 +20,28 @@ const KANAELE = [
 /* Neueste Folge zuerst. Status "geplant" zeigt eine versiegelte Akte. */
 const FOLGEN = [
   {
-    nr: "004", status: "geplant", titel: "Akte in Vorbereitung",
+    nr: "005", status: "geplant", titel: "Akte in Vorbereitung",
+  },
+  {
+    nr: "004",
+    status: "online",
+    seite: "folgen/004-der-grosse-bruder/",
+    datum: "",               // Erscheinungsdatum JJJJ-MM-TT, sobald online
+    titel: "Der große Bruder",
+    untertitel: "Ein Kriminalfall aus Warendorf im Münsterland",
+    ort: "Warendorf",
+    bild: "assets/img/folge_004.jpg",
+    teaser: "An einem Mittwochmorgen im November 2022 fehlt eine junge Krankenpflegerin bei der Frühschicht. Ihre Mutter wartet auf eine Nachricht.",
+    text: "Ein Mittwochmorgen im November 2022, kurz nach sechs. In einem Krankenhaus im Münsterland beginnt die Frühschicht, und eine fehlt. Nele ist zuverlässig, sie kommt nie zu spät, ohne sich zu melden. Die Geschichte dahinter beginnt gut drei Jahre früher, in der Ausbildung, mit einer Mitfahrgelegenheit und einer engen Freundschaft.",
+    warnung: "Inhaltswarnung: Mord, schwere sexuelle Gewalt, Stalking, psychischer Druck. Suizid wird kurz erwähnt.",
+    links: { spotify: "", apple: "", instagram: "https://www.instagram.com/mordsache/" },
+    quellen: [
+      "Landgericht Münster, Urteil vom 31.05.2023, Az. 2 Ks-30 Js 831/22-3/23 (anonymisiert) | https://nrwe.justiz.nrw.de/lgs/muenster/lg_muenster/j2023/2_Ks_30_Js_831_22_3_23_Urteil_20230531.html",
+      "Bundesgerichtshof, Pressemitteilung 52/2024 | https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2024/2024052.html",
+      "WDR, Lokalzeit MordOrte, Folge 151 (25.11.2024)",
+      "Die Glocke: Berichte von November 2022 bis November 2026",
+    ],
+    hinweis: "Einige Namen in dieser Akte habe ich geändert. Die vollständige Quellenliste steht auf der Seite zur Folge.",
   },
   {
     nr: "003",

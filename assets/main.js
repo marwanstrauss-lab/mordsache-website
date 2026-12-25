@@ -47,7 +47,7 @@
     $("#akte-nr").innerHTML = `<span class="rot">Folge #${esc(neu.nr)}</span> · ${esc(neu.untertitel || "")}`;
     $("#akte-titel").textContent = neu.titel;
     $("#akte-knoepfe").innerHTML = hoerKnoepfe(neu)[0] +
-      `<button class="knopf" data-folge="${esc(neu.nr)}">Akte lesen</button>`;
+      `<a class="knopf" href="${esc(neu.seite || "#akten")}" data-folge="${esc(neu.nr)}">Akte lesen</a>`;
   }
 
   /* ---------- Raster ---------- */
@@ -64,11 +64,11 @@
         <div class="bild"><div class="siegel">VERSIEGELT</div></div>
         <div class="text"><div class="mono">Folge #${esc(f.nr)}</div><h3>${esc(f.titel)}</h3><div class="teaser">Bald öffne ich diese Akte.</div></div></div>`;
     }
-    return `<button class="fall" data-folge="${esc(f.nr)}">
+    return `<a class="fall" href="${esc(f.seite || "#akten")}" data-folge="${esc(f.nr)}">
       ${f === neu ? '<span class="band">NEU</span>' : ""}
       <div class="bild"><img src="${esc(f.bild)}" alt="Zeichnung zu Folge #${esc(f.nr)}: ${esc(f.titel)}" loading="lazy" width="720" height="900"></div>
       <div class="text"><div class="mono rot">Folge #${esc(f.nr)}</div><h3>${esc(f.titel)}</h3>
-      <div class="teaser">${esc(f.teaser)}</div><span class="oeffnen">Akte öffnen <span>→</span></span></div></button>`;
+      <div class="teaser">${esc(f.teaser)}</div><span class="oeffnen">Akte öffnen <span>→</span></span></div></a>`;
   }).join("") + (erschienen.length < 2 ? `<div class="fall archiv" aria-hidden="true">
         <div class="bild"><div class="siegel">ARCHIV</div></div>
         <div class="text"><div class="mono">Ältere Akten</div><h3>Hier landen die Vorgänger</h3></div></div>` : "");
@@ -122,14 +122,16 @@
         <p class="warnung">${esc(f.warnung || "")}</p>
         <div class="knoepfe">${k.join("")}</div>
         <p style="font-size:13.5px;color:var(--grau)">${esc(f.hinweis || "")}</p>
-        ${f.seite ? `<a class="knopf klein" href="${esc(f.seite)}index.html">Ganze Akte lesen: Kapitel und alle Quellen <span class="pfeil">→</span></a>` : ""}
+        ${f.seite ? `<a class="knopf klein" href="${esc(f.seite)}">Ganze Akte lesen: Kapitel und alle Quellen <span class="pfeil">→</span></a>` : ""}
         <details><summary>Quellen (Auswahl)</summary><ul>${quellen}</ul></details>
       </div>`;
     dlg.showModal();
   };
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-folge]");
-    if (b) oeffne(b.dataset.folge);
+    /* echte Links für Google und „in neuem Tab öffnen“; der normale Klick öffnet weiter den Dialog */
+    if (!b || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); oeffne(b.dataset.folge);
   });
   $("#detail-zu").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });

@@ -6,6 +6,7 @@
 
 const SEITE = {
   email: "kontakt@mordsachepodcast.de",
+  rss: "",                 // RSS-Feed des Podcasts, sobald bekannt (für Suchmaschinen)
   naechsteAkte: "",        // z. B. "Freitag, 9. Januar" – leer = allgemeiner Text
 };
 

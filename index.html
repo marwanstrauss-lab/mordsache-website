@@ -4,13 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mordsache – True-Crime-Podcast aus Deutschland | Echte Kriminalfälle</title>
-<meta name="claude:search" content="Animierte Landingpage für einen True-Crime-Podcast im Aktenpapier-Look mit rotem Logo. Beim Scrollen öffnet sich eine Akte mit der neuesten Folge; darunter Folgenkacheln, Kanal-Links als Beweismarker, Kontakt, Hilfe-Hinweise sowie Impressum und Datenschutz.">
-<meta name="description" content="Mordsache ist ein True-Crime-Podcast von Maruan Strauß: wahre, ungewöhnliche Kriminalfälle aus Deutschland, Österreich und der Schweiz, gründlich recherchiert und respektvoll erzählt. Alle Folgen mit Quellen.">
+<meta name="description" content="Mordsache ist der True-Crime-Podcast von Maruan Strauß: wahre Kriminalfälle aus Deutschland, Österreich und der Schweiz, gründlich recherchiert, mit Quellen.">
 <meta name="theme-color" content="#E9E4DA">
 <link rel="canonical" href="https://mordsachepodcast.de/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mordsache">
-<meta property="og:title" content="Mordsache – True-Crime-Podcast | Echte Geschichten und Ermittlungen">
+<meta property="og:title" content="Mordsache – True-Crime-Podcast aus Deutschland">
 <meta property="og:description" content="Wahre, ungewöhnliche Kriminalfälle aus Deutschland, Österreich und der Schweiz. Gründlich recherchiert, respektvoll erzählt.">
 <meta property="og:url" content="https://mordsachepodcast.de/">
 <meta property="og:image" content="https://mordsachepodcast.de/assets/img/og_start.jpg">
@@ -35,8 +34,11 @@
   "@context": "https://schema.org",
   "@type": "PodcastSeries",
   "@id": "https://mordsachepodcast.de/#podcast",
-  "name": "Mordsache – Echte Geschichten und Ermittlungen",
-  "alternateName": "Mordsache",
+  "name": "Mordsache",
+  "alternateName": [
+   "Mordsache Podcast",
+   "Mordsache – Echte Geschichten und Ermittlungen"
+  ],
   "url": "https://mordsachepodcast.de/",
   "inLanguage": "de",
   "genre": [
@@ -79,6 +81,7 @@
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "Mordsache",
+  "alternateName": "Mordsache Podcast",
   "url": "https://mordsachepodcast.de/",
   "inLanguage": "de"
  },
@@ -87,7 +90,8 @@
   "@type": "Person",
   "@id": "https://mordsachepodcast.de/#maruan",
   "name": "Maruan Strauß",
-  "url": "https://mordsachepodcast.de/",
+  "url": "https://mordsachepodcast.de/ueber/",
+  "jobTitle": "Podcast-Host und Autor",
   "sameAs": [
    "https://www.instagram.com/mordsache/",
    "https://www.tiktok.com/@mordsache"
@@ -102,8 +106,9 @@
 <header class="kopf" id="kopf">
   <a class="wortmarke" href="#top" aria-label="Mordsache – nach oben">MORDSACHE.</a>
   <nav aria-label="Hauptmenü">
-    <a href="#akten">Folgen</a>
+    <a href="folgen/">Folgen</a>
     <a href="#kanaele">Kanäle</a>
+    <a href="ueber/">Über</a>
     <a href="#kontakt">Kontakt</a>
     <a class="knopf klein voll" href="#neu">Hören</a>
   </nav>
@@ -139,7 +144,7 @@
           <svg class="kringel" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M6 40 C 120 18, 260 52, 380 30 S 560 22, 594 34"/></svg>
         </h1>
         <div class="unter hb-ein" style="--d:2.3s">Echte Geschichten und Ermittlungen</div>
-        <p class="lead hb-ein" style="--d:2.45s">In jeder Folge öffne ich eine Akte. Wahre, ungewöhnliche Kriminalfälle aus Deutschland, Österreich und der Schweiz, gründlich recherchiert und mit Respekt erzählt.</p>
+        <p class="lead hb-ein" style="--d:2.45s">Der True-Crime-Podcast, in dem ich in jeder Folge eine Akte öffne. Wahre, ungewöhnliche Kriminalfälle aus Deutschland, Österreich und der Schweiz, gründlich recherchiert und mit Respekt erzählt.</p>
         <div class="knoepfe hb-ein" style="--d:2.6s">
           <a class="knopf voll puls" href="#neu">Neueste Folge <span class="pfeil">→</span></a>
           <a class="knopf" href="#akten">Alle Akten</a>
@@ -213,7 +218,7 @@
       <div class="akte" id="akte">
         <div class="reiter" aria-hidden="true"></div>
         <div class="ruecken" aria-hidden="true"></div>
-        <div class="blatt"><img id="akte-bild" src="" alt=""></div>
+        <div class="blatt"><img id="akte-bild" alt=""></div>
         <div class="deckel" aria-hidden="true">
           <div class="feld">Aktenzeichen <span id="akte-az"></span><br>Ort: <span id="akte-ort"></span></div>
           <div class="gross">MORD<br>SACHE.</div>
@@ -234,9 +239,13 @@
     <div class="wrap">
       <div class="ueberschrift zeig">
         <h2>Alle Akten.</h2>
-        <p>Inhalt, Inhaltswarnung und Quellen zu jeder Folge.</p>
+        <p>Inhalt, Inhaltswarnung und Quellen zu jeder Folge. Oder seht euch die <a href="folgen/">Folgen-Übersicht</a> an.</p>
       </div>
-      <div class="karussell zeig"><div class="raster" id="raster"></div>
+      <div class="karussell zeig"><div class="raster" id="raster">
+<!-- SEO:karten -->
+<a class="fall" href="folgen/003-fuenfzig-meter/"><div class="bild"><img src="assets/img/folge_003.jpg" alt="Tuschezeichnung auf Aktenpapier: zwei Häuser mit Licht in einer Winternacht im Schwarzwald, dazwischen eine rote Linie mit „50 m“ – Folgenbild zu Mordsache #003" loading="lazy" width="720" height="900"></div><div class="text"><div class="mono rot">Folge #003</div><h3>Fünfzig Meter</h3><div class="teaser">Kurz vor Heiligabend 2023 haben im Schwarzwald zwei Häuser Licht, fünfzig Meter auseinander. Ein paar Tage später fehlt ein Mann.</div></div></a><a class="fall" href="folgen/002-such-nicht-nach-mir/"><div class="bild"><img src="assets/img/folge_002.jpg" alt="Tuschezeichnung auf Aktenpapier: ein Handy mit der Nachricht „Mama, such nicht nach mir.“, dahinter eine Brücke über den Rhein und zwei Städte – Folgenbild zu Mordsache #002" loading="lazy" width="720" height="900"></div><div class="text"><div class="mono rot">Folge #002</div><h3>Such nicht nach mir</h3><div class="teaser">Im Mai 2018 kommt eine 14-Jährige nicht nach Hause. Dann bekommt ihre Mutter eine Nachricht, die sie stutzig macht.</div></div></a><a class="fall" href="folgen/001-was-das-dorf-erzaehlt/"><div class="bild"><img src="assets/img/folge_001.jpg" alt="Tuschezeichnung auf Aktenpapier: ein Wirtshaus am Abend, davor ein dunkler Wagen, im Hintergrund eine Kirche – Folgenbild zu Mordsache #001" loading="lazy" width="720" height="900"></div><div class="text"><div class="mono rot">Folge #001</div><h3>Was das Dorf erzählt</h3><div class="teaser">Ein Bauer fährt nach einem Abend im Wirtshaus los, danach verliert sich seine Spur. Im Dorf beginnt das Gerede.</div></div></a>
+<!-- /SEO:karten -->
+</div>
         <div class="akten-pfeile"><button type="button" class="pfeil-knopf" id="akten-zurueck" aria-label="Vorherige Akten">←</button><button type="button" class="pfeil-knopf" id="akten-vor" aria-label="Weitere Akten">→</button></div></div>
     </div>
   </section>
@@ -258,6 +267,16 @@
       <div class="mono rot">Nächste Akte</div>
       <h2 id="naechste-text">Die nächste Akte<br>wird schon geöffnet.</h2>
       <a class="knopf" id="naechste-knopf" href="#kanaele"><span><span class="unterstrich">Folg mir</span>, dann verpasst du nichts!</span></a>
+    </div>
+  </section>
+
+  <!-- ÜBER DEN PODCAST -->
+  <section class="block" id="ueber">
+    <div class="wrap">
+      <div class="ueberschrift zeig">
+        <h2>True Crime, von&nbsp;vorn erzählt.</h2>
+        <p>Bei Mordsache lernt ihr erst die Menschen kennen und dann den Fall. Dafür lese ich Urteile, Berichte von Gerichten und Reportagen, und ihr findet die Quellen auf jeder Folgenseite. Mehr dazu steht auf der Seite <a href="ueber/">über den Podcast</a>.</p>
+      </div>
     </div>
   </section>
 
@@ -296,10 +315,11 @@
     <nav class="fuss-akten" aria-label="Alle Folgen">
       <div class="mono">Alle Folgen</div>
 <!-- SEO:folgenliste -->
-<ul class="fuss-folgen"><li><a href="folgen/003-fuenfzig-meter/index.html">#003 Fünfzig Meter</a></li><li><a href="folgen/002-such-nicht-nach-mir/index.html">#002 Such nicht nach mir</a></li><li><a href="folgen/001-was-das-dorf-erzaehlt/index.html">#001 Was das Dorf erzählt</a></li></ul>
+<ul class="fuss-folgen"><li><a href="folgen/003-fuenfzig-meter/">#003 Fünfzig Meter</a></li><li><a href="folgen/002-such-nicht-nach-mir/">#002 Such nicht nach mir</a></li><li><a href="folgen/001-was-das-dorf-erzaehlt/">#001 Was das Dorf erzählt</a></li></ul>
 <!-- /SEO:folgenliste -->
     </nav>
     <div class="fuss-links">
+      <a class="stempel-link" href="ueber/">Über den Podcast</a>
       <a class="stempel-link" href="impressum.html">Impressum</a>
       <a class="stempel-link" href="datenschutz.html">Datenschutz</a>
     </div>

@@ -130,7 +130,7 @@ section.block{padding:clamp(80px,12vw,150px) 0;position:relative}
 
 /* ---------- Folgen-Raster ---------- */
 .raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(18px,2.5vw,30px)}
-.fall{position:relative;background:var(--papier-3);border-radius:6px;overflow:hidden;cursor:pointer;text-align:left;border:0;font:inherit;color:inherit;
+.fall{text-decoration:none;position:relative;background:var(--papier-3);border-radius:6px;overflow:hidden;cursor:pointer;text-align:left;border:0;font:inherit;color:inherit;
   box-shadow:0 0 0 1px var(--linie),0 18px 40px -28px #0E0E1088;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
 .fall:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 0 0 1px var(--linie),0 30px 50px -28px #0E0E10aa}
 .fall .bild{aspect-ratio:4/5;overflow:hidden;background:var(--papier-2)}

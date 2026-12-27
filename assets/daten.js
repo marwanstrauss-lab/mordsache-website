@@ -16,6 +16,7 @@ const KANAELE = [
   { name: "Spotify",        handle: "Folgen hören",        url: "https://open.spotify.com/show/0ABCPoImMZ1cCyI8AkstCi", icon: "spotify" },
   { name: "Apple Podcasts", handle: "Folgen hören",        url: "https://podcasts.apple.com/de/podcast/mordsache/id6852833051", icon: "apple" },
   { name: "Pocket Casts",   handle: "Folgen hören",        url: "https://pca.st/ig71rrw6", icon: "pocketcasts" },
+  { name: "Amazon Music",   handle: "Folgen hören",        url: "https://music.amazon.de/podcasts/b7c3cd85-62aa-4fef-a159-5fe7dc4ca4f1", icon: "amazonmusic" },
 ];
 
 /* Neueste Folge zuerst. Status "geplant" zeigt eine versiegelte Akte. */

@@ -72,7 +72,7 @@ footer .stempel-link:hover{text-decoration:underline;transform:none;color:var(--
 .marke .logo-apple{background:none!important}
 .marke .logo::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .35s ease}
 .marke .logo-insta::before{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
-.marke .logo-tiktok::before,.marke .logo-spotify::before,.marke .logo-pocketcasts::before{background:#000}
+.marke .logo-tiktok::before,.marke .logo-spotify::before,.marke .logo-pocketcasts::before,.marke .logo-amazonmusic::before{background:#000}
 .marke .logo svg{position:relative;z-index:1}
 .marke .logo svg path{transition:fill .35s ease}
 .marke .logo-tiktok svg{transition:filter .35s ease}
@@ -230,3 +230,4 @@ section#akten{padding-top:72px;padding-bottom:64px}
 #marken .marke{width:100px}
 #marken .marke b{white-space:nowrap}
 @media(max-width:480px){#marken{gap:22px 18px}#marken .marke{width:92px}}
+#marken .logo-amazonmusic svg{width:76%;height:76%}

@@ -13,7 +13,7 @@ const SEITE = {
 const KANAELE = [
   { name: "Instagram",      handle: "@mordsache",          url: "https://www.instagram.com/mordsache/", icon: "insta" },
   { name: "TikTok",         handle: "@mordsache",          url: "https://www.tiktok.com/@mordsache",    icon: "tiktok" },
-  { name: "Spotify",        handle: "Folgen hören",        url: "",                                     icon: "spotify" },
+  { name: "Spotify",        handle: "Folgen hören",        url: "https://open.spotify.com/show/0ABCPoImMZ1cCyI8AkstCi", icon: "spotify" },
   { name: "Apple Podcasts", handle: "Folgen hören",        url: "",                                     icon: "apple" },
 ];
 
@@ -26,7 +26,7 @@ const FOLGEN = [
     nr: "003",
     status: "online",
     seite: "folgen/003-fuenfzig-meter/",
-    datum: "",               // Erscheinungsdatum JJJJ-MM-TT, sobald online
+    datum: "2026-12-27",               // Erscheinungsdatum JJJJ-MM-TT, sobald online
     titel: "Fünfzig Meter",
     untertitel: "Ein Kriminalfall aus Rickenbach im Hotzenwald",
     ort: "Rickenbach (Hotzenwald)",
@@ -34,7 +34,7 @@ const FOLGEN = [
     teaser: "Kurz vor Heiligabend 2023 haben im Schwarzwald zwei Häuser Licht, fünfzig Meter auseinander. Ein paar Tage später fehlt ein Mann.",
     text: "Ein Samstagabend im Dezember 2023, oben im Hotzenwald. In der Hütte feiert eine große Familie. Im Haus nebenan wohnt Samir, allein. Ein paar Tage später ist er verschwunden, und es dauert, bis es jemand merkt. Der Fall wird gerade neu verhandelt, deshalb endet diese Folge offen.",
     warnung: "Inhaltswarnung: tödliche Gewalt, Umgang mit einem Leichnam, Rassismus. Empfohlen ab 16 Jahren.",
-    links: { spotify: "", apple: "", instagram: "https://www.instagram.com/mordsache/" },
+    links: { spotify: "https://open.spotify.com/show/0ABCPoImMZ1cCyI8AkstCi", apple: "", instagram: "https://www.instagram.com/mordsache/" },
     quellen: [
       "Bundesgerichtshof, Urteil vom 13.01.2026, Az. 1 StR 216/25 | https://ra.de/bgh/1-str-216-25-2026-01-13",
       "Bundesgerichtshof, Pressemitteilung 7/2026 | https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2026/2026007.html",
@@ -48,7 +48,7 @@ const FOLGEN = [
     nr: "002",
     status: "online",
     seite: "folgen/002-such-nicht-nach-mir/",
-    datum: "",               // Erscheinungsdatum JJJJ-MM-TT, sobald online
+    datum: "2026-12-27",               // Erscheinungsdatum JJJJ-MM-TT, sobald online
     titel: "Such nicht nach mir",
     untertitel: "Ein Kriminalfall aus Mainz und Wiesbaden",
     ort: "Mainz und Wiesbaden",
@@ -56,7 +56,7 @@ const FOLGEN = [
     teaser: "Im Mai 2018 kommt eine 14-Jährige nicht nach Hause. Dann bekommt ihre Mutter eine Nachricht, die sie stutzig macht.",
     text: "Lea ist vierzehn und hat in Wiesbaden endlich Freunde gefunden. An einem Dienstagabend im Mai 2018 ruft sie noch zweimal zu Hause an. Am nächsten Tag steht auf dem Handy ihrer Mutter: Mama, such nicht nach mir. Aber Irina weiß, wie ihre Tochter schreibt. Und so schreibt sie nicht.",
     warnung: "Inhaltswarnung: sexualisierte Gewalt und Tötung einer Jugendlichen, Gewalt und Kontrolle in einer Beziehung, sexualisierte Gewalt gegen ein Kind (nur erwähnt), Trauer einer Mutter. Empfohlen ab 18 Jahren.",
-    links: { spotify: "", apple: "", instagram: "https://www.instagram.com/mordsache/" },
+    links: { spotify: "https://open.spotify.com/show/0ABCPoImMZ1cCyI8AkstCi", apple: "", instagram: "https://www.instagram.com/mordsache/" },
     quellen: [
       "SPIEGEL, Julia Jüttner: „Es waren ihre ersten richtigen Freunde“ (30.04.2019) | https://www.spiegel.de/panorama/justiz/a-1265200.html",
       "SPIEGEL, Arno Frank: „Noch lange gefährlich“ (Urteilsbegründung, 10.07.2019) | https://www.spiegel.de/panorama/justiz/ali-b-in-wiesbaden-wie-der-richter-das-urteil-im-mordfall-susanna-begruendet-a-1276720.html",
@@ -70,7 +70,7 @@ const FOLGEN = [
     nr: "001",
     status: "online",
     seite: "folgen/001-was-das-dorf-erzaehlt/",   // eigene Folgenseite (für Google)
-    datum: "",               // Erscheinungsdatum JJJJ-MM-TT, sobald online
+    datum: "2026-12-27",               // Erscheinungsdatum JJJJ-MM-TT, sobald online
     titel: "Was das Dorf erzählt",
     untertitel: "Ein Kriminalfall aus Neuburg an der Donau",
     ort: "Neuburg a. d. Donau",
@@ -78,7 +78,7 @@ const FOLGEN = [
     teaser: "Ein Bauer fährt nach einem Abend im Wirtshaus los, danach verliert sich seine Spur. Im Dorf beginnt das Gerede.",
     text: "Oktober 2001: Ein Landwirt aus Neuburg an der Donau fährt nach einem Abend im Wirtshaus los. Danach verliert sich seine Spur. Im Dorf wird geredet, über ihn und über seine Familie auf dem Hof. Und dieses Gerede bleibt nicht folgenlos. Eine Geschichte darüber, wie aus Gerüchten Gewissheiten werden können.",
     warnung: "Inhaltswarnung: ungeklärter Todesfall, ausführlich geschilderte (falsche) Tatgeständnisse mit Gewalt, Vorwürfe sexualisierter Gewalt in der Familie, Umgang der Justiz mit Menschen mit geistiger Beeinträchtigung.",
-    links: { spotify: "", apple: "", instagram: "https://www.instagram.com/mordsache/" },
+    links: { spotify: "https://open.spotify.com/show/0ABCPoImMZ1cCyI8AkstCi", apple: "", instagram: "https://www.instagram.com/mordsache/" },
     quellen: [
       "SPIEGEL, Julia Jüttner: Bauer Rudi, ein grausiger Mord und das falsche Geständnis (16.06.2009) | https://www.spiegel.de/panorama/justiz/bayern-bauer-rudi-ein-grausiger-mord-und-das-falsche-gestaendnis-a-630648.html",
       "SPIEGEL, Gisela Friedrichsen: „Man brauchte Geständnisse“ (24.02.2011) | https://www.spiegel.de/panorama/justiz/getoeteter-bauer-man-brauchte-gestaendnisse-a-747535.html",

@@ -37,7 +37,7 @@ const FOLGEN = [
     teaser: "Kurz vor Heiligabend 2023 haben im Schwarzwald zwei Häuser Licht, fünfzig Meter auseinander. Ein paar Tage später fehlt ein Mann.",
     text: "Ein Samstagabend im Dezember 2023, oben im Hotzenwald. In der Hütte feiert eine große Familie. Im Haus nebenan wohnt Samir, allein. Ein paar Tage später ist er verschwunden, und es dauert, bis es jemand merkt. Der Fall wird gerade neu verhandelt, deshalb endet diese Folge offen.",
     warnung: "Inhaltswarnung: tödliche Gewalt, Umgang mit einem Leichnam, Rassismus. Empfohlen ab 16 Jahren.",
-    links: { spotify: "https://open.spotify.com/episode/2tG3OfvFqBPtP7Us2S9xPX", apple: "https://podcasts.apple.com/de/podcast/mordsache/id6852833051", instagram: "https://www.instagram.com/mordsache/" },
+    links: { spotify: "https://open.spotify.com/episode/2tG3OfvFqBPtP7Us2S9xPX", apple: "https://podcasts.apple.com/de/podcast/f%C3%BCnfzig-meter/id6852833051?i=1000809641517", instagram: "https://www.instagram.com/mordsache/" },
     quellen: [
       "Bundesgerichtshof, Urteil vom 13.01.2026, Az. 1 StR 216/25 | https://ra.de/bgh/1-str-216-25-2026-01-13",
       "Bundesgerichtshof, Pressemitteilung 7/2026 | https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2026/2026007.html",
@@ -59,7 +59,7 @@ const FOLGEN = [
     teaser: "Im Mai 2018 kommt eine 14-Jährige nicht nach Hause. Dann bekommt ihre Mutter eine Nachricht, die sie stutzig macht.",
     text: "Lea ist vierzehn und hat in Wiesbaden endlich Freunde gefunden. An einem Dienstagabend im Mai 2018 ruft sie noch zweimal zu Hause an. Am nächsten Tag steht auf dem Handy ihrer Mutter: Mama, such nicht nach mir. Aber Irina weiß, wie ihre Tochter schreibt. Und so schreibt sie nicht.",
     warnung: "Inhaltswarnung: sexualisierte Gewalt und Tötung einer Jugendlichen, Gewalt und Kontrolle in einer Beziehung, sexualisierte Gewalt gegen ein Kind (nur erwähnt), Trauer einer Mutter. Empfohlen ab 18 Jahren.",
-    links: { spotify: "https://open.spotify.com/episode/6xV4zYhk0QZw7VR72l3VVH", apple: "https://podcasts.apple.com/de/podcast/mordsache/id6852833051", instagram: "https://www.instagram.com/mordsache/" },
+    links: { spotify: "https://open.spotify.com/episode/6xV4zYhk0QZw7VR72l3VVH", apple: "https://podcasts.apple.com/de/podcast/such-nicht-nach-mir/id6852833051?i=1000809641408", instagram: "https://www.instagram.com/mordsache/" },
     quellen: [
       "SPIEGEL, Julia Jüttner: „Es waren ihre ersten richtigen Freunde“ (30.04.2019) | https://www.spiegel.de/panorama/justiz/a-1265200.html",
       "SPIEGEL, Arno Frank: „Noch lange gefährlich“ (Urteilsbegründung, 10.07.2019) | https://www.spiegel.de/panorama/justiz/ali-b-in-wiesbaden-wie-der-richter-das-urteil-im-mordfall-susanna-begruendet-a-1276720.html",
@@ -81,7 +81,7 @@ const FOLGEN = [
     teaser: "Ein Bauer fährt nach einem Abend im Wirtshaus los, danach verliert sich seine Spur. Im Dorf beginnt das Gerede.",
     text: "Oktober 2001: Ein Landwirt aus Neuburg an der Donau fährt nach einem Abend im Wirtshaus los. Danach verliert sich seine Spur. Im Dorf wird geredet, über ihn und über seine Familie auf dem Hof. Und dieses Gerede bleibt nicht folgenlos. Eine Geschichte darüber, wie aus Gerüchten Gewissheiten werden können.",
     warnung: "Inhaltswarnung: ungeklärter Todesfall, ausführlich geschilderte (falsche) Tatgeständnisse mit Gewalt, Vorwürfe sexualisierter Gewalt in der Familie, Umgang der Justiz mit Menschen mit geistiger Beeinträchtigung.",
-    links: { spotify: "https://open.spotify.com/episode/0m8PgWVycpR7tbiW5oj3kX", apple: "https://podcasts.apple.com/de/podcast/mordsache/id6852833051", instagram: "https://www.instagram.com/mordsache/" },
+    links: { spotify: "https://open.spotify.com/episode/0m8PgWVycpR7tbiW5oj3kX", apple: "https://podcasts.apple.com/de/podcast/was-das-dorf-erz%C3%A4hlt/id6852833051?i=1000809641429", instagram: "https://www.instagram.com/mordsache/" },
     quellen: [
       "SPIEGEL, Julia Jüttner: Bauer Rudi, ein grausiger Mord und das falsche Geständnis (16.06.2009) | https://www.spiegel.de/panorama/justiz/bayern-bauer-rudi-ein-grausiger-mord-und-das-falsche-gestaendnis-a-630648.html",
       "SPIEGEL, Gisela Friedrichsen: „Man brauchte Geständnisse“ (24.02.2011) | https://www.spiegel.de/panorama/justiz/getoeteter-bauer-man-brauchte-gestaendnisse-a-747535.html",

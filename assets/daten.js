@@ -13,7 +13,8 @@ const SEITE = {
 const KANAELE = [
   { name: "Instagram",      handle: "@mordsache",          url: "https://www.instagram.com/mordsache/", icon: "insta" },
   { name: "TikTok",         handle: "@mordsache",          url: "https://www.tiktok.com/@mordsache",    icon: "tiktok" },
-  { name: "YouTube",        handle: "@mordsachepodcast",   url: "https://www.youtube.com/@mordsachepodcast", icon: "youtube" },
+  { name: "YouTube",        handle: "@mordsachepodcast",   url: "https://www.youtube.com/@mordsachepodcast", icon: "youtube",
+    hoeren: "https://www.youtube.com/playlist?list=PLLVXhDW01w8A" },  // hoeren = Playlist mit den ganzen Folgen (Über-Seite),
   { name: "Spotify",        handle: "Folgen hören",        url: "https://open.spotify.com/show/0ABCPoImMZ1cCyI8AkstCi", icon: "spotify" },
   { name: "Apple Podcasts", handle: "Folgen hören",        url: "https://podcasts.apple.com/de/podcast/mordsache/id6852833051", icon: "apple" },
   { name: "Pocket Casts",   handle: "Folgen hören",        url: "https://pca.st/ig71rrw6", icon: "pocketcasts" },

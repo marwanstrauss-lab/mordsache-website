@@ -269,6 +269,25 @@
     </div>
   </section>
 
+  <!-- NEWSLETTER (aus seo_bauen.py) -->
+  <!-- SEO:newsletter -->
+<section class="block" id="newsletter">
+    <div class="wrap">
+      <div class="ueberschrift zeig">
+        <h2>Post zur neuen&nbsp;Akte.</h2>
+        <p>Tragt euch ein, und ihr bekommt eine <span class="nb">E-Mail</span>, sobald eine neue Folge da ist.</p>
+      </div>
+      <form class="nl-form" method="post">
+      <label for="nl-start">Eure E-Mail-Adresse</label>
+      <div class="nl-zeile"><input id="nl-start" type="email" name="EMAIL" required autocomplete="email" placeholder="name@beispiel.de"><button class="knopf voll" type="submit" disabled>Startet bald</button></div>
+      <div class="nl-falle" aria-hidden="true"><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="locale" value="de">
+      <p class="nl-klein">Mit der Anmeldung willigt ihr ein, dass ich euch per <span class="nb">E-Mail</span> über neue Folgen und Neuigkeiten von Mordsache informiere. Den Versand übernimmt Brevo. Ihr könnt die Einwilligung jederzeit widerrufen, am einfachsten über den Abmeldelink in jeder Mail. Mehr dazu steht im <a href="/datenschutz.html#newsletter">Datenschutz</a>.</p>
+    </form>
+    </div>
+  </section>
+<!-- /SEO:newsletter -->
+
   <!-- NÄCHSTE AKTE -->
   <section class="block naechste">
     <div class="wrap">
@@ -332,6 +351,9 @@
     <div class="fuss-links">
       <a class="stempel-link" href="akteneinsicht/">Akteneinsicht</a>
       <a class="stempel-link" href="ueber/">Über den Podcast</a>
+<!-- SEO:newsletterlink -->
+
+<!-- /SEO:newsletterlink -->
       <a class="stempel-link" href="inhalt/">Alle Seiten</a>
       <a class="stempel-link" href="impressum.html">Impressum</a>
       <a class="stempel-link" href="datenschutz.html">Datenschutz</a>

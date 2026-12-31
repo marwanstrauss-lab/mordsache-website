@@ -8,6 +8,9 @@ const SEITE = {
   email: "kontakt@mordsachepodcast.de",
   rss: "https://anchor.fm/s/11b8ddd78/podcast/rss", // RSS-Feed des Podcasts (für Suchmaschinen)
   naechsteAkte: "",        // z. B. "Freitag, 9. Januar" – leer = allgemeiner Text
+  // Newsletter: Adresse aus dem Formular-Code von Brevo (https://….sibforms.com/serve/…). Leer = Anmeldeknopf gesperrt.
+  // Danach seo_bauen.py laufen lassen.
+  newsletter: { aktion: "" },
 };
 
 const KANAELE = [

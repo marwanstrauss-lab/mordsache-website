@@ -8,6 +8,9 @@ const SEITE = {
   email: "kontakt@mordsachepodcast.de",
   rss: "https://anchor.fm/s/11b8ddd78/podcast/rss", // RSS-Feed des Podcasts (für Suchmaschinen)
   naechsteAkte: "",        // z. B. "Freitag, 9. Januar" – leer = allgemeiner Text
+  // Newsletter: Adresse aus dem Formular-Code von Brevo (https://….sibforms.com/serve/…). Leer = Anmeldeknopf gesperrt.
+  // Danach seo_bauen.py laufen lassen.
+  newsletter: { aktion: "https://e632b398.sibforms.com/serve/MUIFACxhXh2D5dMKky-FEhoLl3leIKOVLEoGXNqsFkahgILFiaarcV_AUmkuGlQes3d3hfGfEdyN2dFgWDJ8UIFJR2UD_6RcJbohAEPHbtxJLQLpM7mvUlDMbU5etx5t6mc3zttFZ8zdClJzJp2zdjnX7nlfWeK_nNmjLvXicf7AbbQYdNbU4EAeeiV9C_rYJLqUVKywqtIaexBTAw==" },
 };
 
 const KANAELE = [

@@ -265,3 +265,20 @@ footer small{color:var(--grau);font-size:13px;display:block;max-width:52ch}
 .einsicht-liste a:hover{transform:translateY(-3px)}
 .einsicht-liste b{display:block;font-size:17px;line-height:1.25;margin-bottom:6px}
 .einsicht-liste small{display:block;font-size:14px;line-height:1.45;color:var(--grau)}
+
+/* Newsletter-Anmeldung (Startseite und /newsletter/) */
+section.block#newsletter{background:var(--papier-3)}
+.nl-form{max-width:560px;text-align:left}
+#newsletter .nl-form{margin:0 auto}
+.nl-form label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.nl-zeile{display:flex;gap:10px}
+.nl-zeile input{flex:1;min-width:0;height:50px;padding:0 18px;border:1.5px solid #0E0E1080;border-radius:999px;background:#fff;color:var(--schwarz);font:400 17px var(--text)}
+.nl-zeile input::placeholder{color:#6f6a62}
+.nl-zeile input:focus-visible{outline:3px solid var(--rot);outline-offset:2px;border-color:var(--schwarz)}
+.nb{white-space:nowrap}
+#newsletter .ueberschrift p{text-wrap:balance}
+.nl-form .knopf.voll{font-family:inherit;height:50px;padding:0 26px;font-size:17px;font-weight:600;justify-content:center;white-space:nowrap}
+.nl-form .knopf[disabled]{background:#d9d2c5;border-color:#d9d2c5;color:#4d4941;cursor:default;transform:none}
+.nl-falle{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.nl-form .nl-klein{font-size:13.5px;line-height:1.5;color:var(--grau);margin:14px 0 0}
+@media(max-width:480px){.nl-zeile{flex-direction:column}.nl-zeile input{flex:none;width:100%}}

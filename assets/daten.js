@@ -40,7 +40,7 @@ const FOLGEN = [
     teaser: "An einem Mittwochmorgen im November 2022 fehlt eine junge Krankenpflegerin bei der Frühschicht. Ihre Mutter wartet auf eine Nachricht.",
     text: "Ein Mittwochmorgen im November 2022, kurz nach sechs. In einem Krankenhaus im Münsterland beginnt die Frühschicht, und eine fehlt. Nele ist zuverlässig, sie kommt nie zu spät, ohne sich zu melden. Die Geschichte dahinter beginnt gut drei Jahre früher, in der Ausbildung, mit einer Mitfahrgelegenheit und einer engen Freundschaft.",
     warnung: "Inhaltswarnung: Mord, schwere sexuelle Gewalt, Stalking, psychischer Druck. Suizid wird kurz erwähnt.",
-    links: { spotify: "", apple: "", youtube: "", instagram: "https://www.instagram.com/mordsache/" },
+    links: { spotify: "https://open.spotify.com/show/0ABCPoImMZ1cCyI8AkstCi", apple: "https://podcasts.apple.com/de/podcast/der-gro%C3%9Fe-bruder/id6852833051?i=1000810374843", youtube: "https://www.youtube.com/watch?v=j-GhoB37XM4", instagram: "https://www.instagram.com/mordsache/" },
     quellen: [
       "Landgericht Münster, Urteil vom 31.05.2023, Az. 2 Ks-30 Js 831/22-3/23 (anonymisiert) | https://nrwe.justiz.nrw.de/lgs/muenster/lg_muenster/j2023/2_Ks_30_Js_831_22_3_23_Urteil_20230531.html",
       "Bundesgerichtshof, Pressemitteilung 52/2024 | https://www.bundesgerichtshof.de/SharedDocs/Pressemitteilungen/DE/2024/2024052.html",
